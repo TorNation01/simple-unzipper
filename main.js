@@ -57,24 +57,42 @@ function createProgressWindow(parent) {
   return progressWindow;
 }
 
+// Normalize zip entry path to use OS separators (handles / and \)
+function normalizeEntryPath(fileName) {
+  return fileName.split(/[/\\]/).filter(Boolean).join(path.sep);
+}
+
+// MS-DOS directory attribute bit in zip external file attributes
+const FILE_ATTR_DIR = 0x10;
+
 function extractZip(zipPath, outDir) {
   return new Promise((resolve, reject) => {
     yauzl.open(zipPath, { lazyEntries: true }, (err, zipfile) => {
       if (err) return reject(err);
       zipfile.readEntry();
       zipfile.on('entry', (entry) => {
-        const destPath = path.join(outDir, entry.fileName);
-        if (/\/$/.test(entry.fileName)) {
+        const rawName = entry.fileName;
+        const normalizedName = normalizeEntryPath(rawName.replace(/[/\\]+$/, ''));
+        if (!normalizedName) {
+          zipfile.readEntry();
+          return;
+        }
+        const destPath = path.join(outDir, normalizedName);
+        const hasTrailingSlash = /[/\\]$/.test(rawName);
+        const isDirByAttr = entry.uncompressedSize === 0 && (entry.externalFileAttributes & FILE_ATTR_DIR) === FILE_ATTR_DIR;
+        const isDirectory = hasTrailingSlash || isDirByAttr;
+
+        if (isDirectory || (entry.uncompressedSize === 0 && !path.extname(normalizedName))) {
           fs.mkdirSync(destPath, { recursive: true });
           zipfile.readEntry();
           return;
         }
+        fs.mkdirSync(path.dirname(destPath), { recursive: true });
         zipfile.openReadStream(entry, (e, readStream) => {
           if (e) {
             zipfile.readEntry();
             return;
           }
-          fs.mkdirSync(path.dirname(destPath), { recursive: true });
           const writeStream = fs.createWriteStream(destPath);
           readStream.pipe(writeStream);
           writeStream.on('finish', () => {
