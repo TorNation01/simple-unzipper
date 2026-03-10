@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unzipping… — Anakatech</title>
+  <link rel="stylesheet" href="progress.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="progress-screen" id="progressScreen">
+    <p class="hold-my-beer">Hold My Beer!</p>
+    <p class="progress-text" id="progressText">Preparing…</p>
+    <div class="scene">
+      <div class="stage">
+        <div class="prop briefcase" title="Zipped files">💼</div>
+        <div class="prop house" title="Unzipped files">🏠</div>
+      </div>
+      <div class="runner">
+        <div class="pixel-person" id="pixelPerson">
+          <span class="brick" id="brick">🧱</span>
+          <span class="char">🧑</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="complete-overlay" id="completeOverlay" hidden>
+    <div class="complete-card">
+      <div class="complete-icon">🎉</div>
+      <h2>Done!</h2>
+      <p class="complete-msg" id="completeMsg">All archives have been extracted.</p>
+      <button type="button" class="complete-btn" id="completeClose">Close</button>
+    </div>
+  </div>
+
+  <script src="progress.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Unzipper — Anakatech</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Simple Unzipper</div>
+    <span class="tagline">Anakatech</span>
+    <button type="button" class="help-btn" id="helpBtn" title="How to use">?</button>
+  </header>
+
+  <main class="main">
+    <section class="card">
+      <div class="card-head">
+        <h2>Zipped files location</h2>
+        <span class="help-icon" data-help="source" title="Help">ⓘ</span>
+      </div>
+      <div class="input-row">
+        <input type="text" id="sourcePath" readonly placeholder="Select folder containing .zip files" />
+        <button type="button" class="browse" id="sourceBrowse">Browse</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Unzipped files destination</h2>
+        <span class="help-icon" data-help="dest" title="Help">ⓘ</span>
+      </div>
+      <div class="input-row">
+        <input type="text" id="destPath" readonly placeholder="Select folder where files will be extracted" />
+        <button type="button" class="browse" id="destBrowse">Browse</button>
+      </div>
+    </section>
+
+    <button type="button" class="start-btn" id="startBtn">Start</button>
+    <p id="status" class="status"></p>
+  </main>
+
+  <!-- Walkthrough / How to use -->
+  <div class="overlay" id="walkthroughOverlay" hidden>
+    <div class="walkthrough">
+      <h3>How to use</h3>
+      <ol>
+        <li><strong>Zipped files location</strong> — Click Browse and choose the folder that contains your .zip files.</li>
+        <li><strong>Unzipped files destination</strong> — Click Browse and choose where you want the extracted files and folders to go.</li>
+        <li>Click <strong>Start</strong>. A progress window will open; when it finishes, you’ll see a completion message.</li>
+      </ol>
+      <p class="walkthrough-tip">All .zip files in the source folder are processed. Speed is prioritised.</p>
+      <button type="button" class="walkthrough-close" id="walkthroughClose">Got it</button>
+    </div>
+  </div>
+
+  <!-- Inline help tooltips -->
+  <div class="tooltip" id="tooltip" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
